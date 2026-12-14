@@ -4,17 +4,59 @@ Hifiasm
 .. toctree::
    :hidden:
 
+   quickstart
    pa-assembly
    trio-assembly
    hic-assembly
+   ul-telo-ont
    interpreting-output
    faq
    parameter-reference
 
+Hifiasm is a fast, haplotype-aware *de novo* assembler. It was initially designed for PacBio HiFi reads and now also supports Oxford Nanopore simplex reads, trio binning, Hi-C phasing, ultra-long-read integration, dual-haplotype scaffolding, and telomere-aware assembly.
 
+Quick start
+===========
 
+Build hifiasm and assemble a small HiFi dataset::
 
-`Hifiasm <https://github.com/chhylp123/hifiasm>`_ is a fast haplotype-resolved de novo assembler for PacBio HiFi reads. It can assemble a human genome in several hours and assemble a ~30Gb California redwood genome in a few days. Hifiasm emits partially phased assemblies of quality competitive with the best assemblers. Given parental short reads or Hi-C data, it produces arguably the best haplotype-resolved assemblies so far.
+  git clone https://github.com/chhylp123/hifiasm
+  cd hifiasm && make
+  ./hifiasm -o sample.asm -t32 sample.hifi.fq.gz
+
+The main default-HiFi outputs are ``sample.asm.bp.p_ctg.gfa`` and
+``sample.asm.bp.hap1.p_ctg.gfa`` / ``sample.asm.bp.hap2.p_ctg.gfa``.
+Use :ref:`quickstart` for a complete first run and :ref:`pa-assembly` for
+assembly-mode guidance.
+
+Installation
+============
+
+Release binaries are available from the
+`hifiasm releases page <https://github.com/chhylp123/hifiasm/releases>`_.
+The source release can be built with a C++ compiler and zlib::
+
+  make
+
+hifiasm is also available from
+`Bioconda <https://anaconda.org/bioconda/hifiasm>`_::
+
+  conda install -c bioconda hifiasm
+
+Assembly concepts
+=================
+
+Hifiasm can produce several representations of a genome:
+
+* **Primary/alternate:** a non-redundant primary assembly plus a set of alternate
+  contigs representing haplotig sequence.
+* **Partially phased:** HiFi-only haplotype sets that may contain switch errors.
+* **Fully phased:** contig sets partitioned by parental haplotype using trio or Hi-C data.
+* **Lossless unitig graphs:** raw and processed graphs that retain more biological
+  variation than primary contigs.
+
+Trio-binning and Hi-C assemblies are fully phased where data permit; HiFi-only
+assemblies are not fully parental-haplotype resolved.
 
 Publications
 ============
@@ -48,33 +90,14 @@ Hifiasm produces primary/alternate assemblies or partially phased assemblies
 only with HiFi reads. Given Hi-C data or trio-binning data, hifiasm produces 
 contiguous fully-phased assemblies, i.e. haplotype-resolved assemblies.
 
-Why Hifiasm?
-============
-* Hifiasm delivers high-quality assemblies. It tends to generate longer contigs
-  and resolve more segmental duplications than other assemblers.
-
-* Given Hi-C reads or short reads from the parents, hifiasm can produce overall the best
-  haplotype-resolved assembly so far. It is the assembler of choice by the 
-  `Human Pangenome Project <https://humanpangenome.org/>`_ for the first batch of samples.
-
-* Hifiasm can purge duplications between haplotigs without relying on
-  third-party tools such as purge\_dups. Hifiasm does not need polishing tools
-  like pilon or racon, either. This simplifies the assembly pipeline and saves
-  running time.
-
-* Hifiasm is fast. It can assemble a human genome in half a day and assemble a
-  ~30Gb redwood genome in three days. No genome is too large for hifiasm.
-
-* Hifiasm is trivial to install and easy to use. It does not required Python,
-  R or C++11 compilers, and can be compiled into a single executable. The
-  default setting works well with a variety of genomes.
-
 Learn
 =====
 
-*  :ref:`HiFi-only Assembly        <pa-assembly>` - Assembling HiFi reads without additional data types
-*  :ref:`Trio-binning Assembly     <trio-assembly>` - Producing fully phased assemblies with HiFi and trio-binning data
-*  :ref:`Hi-C Integrated Assembly   <hic-assembly>`   - Producing fully phased assemblies with HiFi and Hi-C data
-*  :ref:`Hifiasm Output           <interpreting-output>`   - Interpreting results
-*  :ref:`Hifiasm FAQ           <faq>`   - Frequently asked questions
-*  :ref:`Hifiasm Parameters <parameter-reference>` - Parameter reference of hifiasm
+* :ref:`First run and choosing an assembly mode <quickstart>`
+* :ref:`HiFi-only Assembly <pa-assembly>`
+* :ref:`Trio-binning Assembly <trio-assembly>`
+* :ref:`Hi-C Integrated Assembly <hic-assembly>`
+* :ref:`Ultra-long, telomere, and ONT assembly <ul-telo-ont>`
+* :ref:`Hifiasm Output <interpreting-output>`
+* :ref:`Hifiasm FAQ <faq>`
+* :ref:`Hifiasm Parameters <parameter-reference>`

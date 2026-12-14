@@ -14,3 +14,17 @@ In this mode, each contig is supposed to be a haplotig, which by definition come
 For samples with high heterozygosity rate, a common issue is that one assembly is much larger than another one. To fix this issue, please set smaller value for ``-s`` (default: 0.55). Another possibility is that hifiasm misidentifies coverage threshold for homozygous reads. In this case, please set ``--hom-cov`` to homozygous coverage peak. See :ref:`hic-iss` for more details.
 
 At the first run, hifiasm saves the alignment of Hi-C reads to disk as ``*hic*.bin``. It reuses the saved results to avoid Hi-C alignment next time. Please note that ``*hic*.bin`` should be deleted when tuning any parameters affecting ``*p_utg*gfa``. Since v0.15.5, hifiasm can detect such changes and renew Hi-C bin files automatically. There are several parameters which do not change ``*p_utg*gfa``, including ``-s``, ``--seed``, ``--n-weight``, ``--n-perturb``, ``--f-perturb`` and ``--l-msjoin``.
+
+R1 and R2 file lists
+--------------------
+
+For each R1 file, provide the corresponding R2 file in the same position::
+
+ hifiasm -o NA12878.asm -t32 \
+   --h1 hic-R1-run1.fq.gz,hic-R1-run2.fq.gz \
+   --h2 hic-R2-run1.fq.gz,hic-R2-run2.fq.gz \
+   HiFi-reads.fq.gz
+
+Do not mix orientation or omit R1/R2 pairs. In the same sample, hifiasm aligns
+the two Hi-C ends together, so each pair must represent the same library inserts
+and in the same file order.

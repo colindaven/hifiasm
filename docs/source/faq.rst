@@ -82,7 +82,7 @@ Why the size of primary assembly or partially phased assembly is much larger tha
 
 .. _p-hamming:
 
-Why the hamming error rate or the swith error rate of trio-binning assembly is very high?
+Why the hamming error rate or the switch error rate of trio-binning assembly is very high?
 ---------------------------------------------------------------------------------------------------------------
     In rare cases, a potential issue is that a few contigs may misjoin two haplotypes. For example, half of a contig come from mother while another half come from father. Such misjoined contigs can be fixed by manually breaking. The coordinates of problematic regions can be found by A-lines in GFA file or ``yak trioeval -e`` (see `issue 37 <https://github.com/chhylp123/hifiasm/issues/37>`_ for more details). However, if there are many misjoined contigs or the switch/hamming error rate reported by ``yak trioeval`` is very high, users should check if the parental data is correct (see `issue 130 <https://github.com/chhylp123/hifiasm/issues/130#issuecomment-862347943>`_ for more details).
 
@@ -121,3 +121,23 @@ My assembly is fragmented or not contiguous enough, how do I improve it?
 How do I avoid misassemblies?
 --------------------------------------------------------------------------
     Set smaller value for ``--purge-max``, ``-s`` and ``-O``, or use the ``-u`` option.
+
+How can I rerun hifiasm efficiently after changing parameters?
+----------------------------------------------------------------
+    Keep the same ``-o`` prefix to reuse corrected-read and overlap binary files.
+    Add ``-i`` to ignore those caches and recompute from the read inputs. Hi-C
+    alignment is cached separately in ``*hic*.bin``.
+
+Can Hi-C, trio, and ultra-long data be combined?
+------------------------------------------------
+    Yes. Ultra-long reads can be added with ``--ul`` to either a Hi-C or trio
+    assembly. For example, use ``--h1``/``--h2`` for Hi-C or ``-1``/``-2`` for
+    parental k-mer dumps. ``--dual-scaf`` and ``--telo-m`` may be added to
+    improve diploid scaffolding and telomere recovery.
+
+Why does hifiasm not need a polishing step?
+-------------------------------------------
+    Hifiasm performs haplotype-aware error correction and overlap assembly
+    directly on HiFi reads. Additional polishing is usually unnecessary for the
+    standard pipeline. Downstream structural validation and scaffolding remain
+    recommended when assembly accuracy is critical.
