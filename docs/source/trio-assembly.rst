@@ -24,6 +24,17 @@ The W-line and H-line reported by ``yak trioeval`` indicate switch error rate an
  W       26714   3029448 0.008818
  H       24315   3029885 0.008025
 
-For this example, the switch error rate is 0.8818% and the hamming error rate is 0.8025%. If the hamming error rate or the swith error rate of trio-binning assembly is very high, it might be caused by hifiasm or the incorrect parental data. To fix it, see :ref:`p-hamming` for more details.
+For this example, the switch error rate is 0.8818% and the hamming error rate is 0.8025%. If the hamming error rate or the switch error rate of a trio-binning assembly is very high, it might be caused by hifiasm or incorrect parental data. To fix it, see :ref:`p-hamming` for more details.
+
+Read lists
+----------
+
+Instead of parental k-mer dumps, hifiasm can also accept preclassified read-name
+lists with ``-3`` and ``-4``. This is useful when parental origin has already
+been assigned outside hifiasm::
+
+ hifiasm -o NA12878.asm -t32 -3 paternal.read.names -4 maternal.read.names NA12878.fq.gz
+
+A k-mer dump is usually more robust and is the standard recommended workflow.
 
 

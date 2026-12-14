@@ -154,7 +154,14 @@ Assembly options
 .. _uopt:
 
 **\-u**
-  Disable post-join step for contigs which may improve N50. The post-join step of hifiasm improves contig N50 but may introduce misassemblies. 
+  Enable or disable the post-join step for contigs. ``-u1`` enables it and
+  ``-u0`` disables it. The post-join step can improve N50 but may introduce
+  misassemblies.
+
+.. _ctg-n-opt:
+
+**\-\-ctg-n <INT=3>**
+  Remove tip contigs composed of at most ``INT`` reads.
 
 
 .. _hom-cov-opt:
@@ -296,3 +303,64 @@ Hi-C integration options
 
 **\-\-l-msjoin <INT=500000>**
   Detect misjoined unitigs of ``>=INT`` in size; 0 to disable.
+
+Ultra-long integration
+~~~~~~~~~~~~~~~~~~~~~~
+
+**\-\-ul <FILEs>**
+  FASTQ file names for ultra-long reads, separated by commas.
+
+**\-\-ul-rate <FLOAT=0.2>**
+  Expected ultra-long read error rate.
+
+**\-\-ul-tip <INT=6>**
+  Remove ultra-long assembly tip unitigs composed of at most ``INT`` reads.
+
+**\-\-ul-cut <INT=0>**
+  Filter ultra-long reads shorter than ``INT`` bases during assembly.
+
+**\-\-path-max <FLOAT=0.6>**
+  Maximum path drop ratio. Higher values can produce cleaner graphs but may
+  increase misassemblies.
+
+**\-\-path-min <FLOAT=0.2>**
+  Minimum path drop ratio.
+
+Dual scaffolding and telomeres
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**\-\-dual-scaf**
+  Use the alternate haplotype to scaffold gaps in diploid assemblies.
+
+**\-\-scaf-gap <INT=3000000>**
+  Maximum gap size considered for dual-haplotype scaffolding.
+
+**\-\-telo-m <STR>**
+  Telomere motif at the 5' end of telomeric reads. ``CCCTAA`` is common for human samples.
+
+**\-\-telo-p <INT=1>**
+  Penalty for non-telomeric sequence.
+
+**\-\-telo-d <INT=2000>**
+  Maximum telomere score drop.
+
+**\-\-telo-s <INT=500>**
+  Minimum score for a read to be classified as telomeric.
+
+ONT simplex assembly
+~~~~~~~~~~~~~~~~~~~~
+
+**\-\-ont**
+  Enable the beta ONT simplex assembly preset. Input reads must be FASTQ.
+
+**\-\-chem-c <INT=1>**
+  Chimeric-read support threshold.
+
+**\-\-chem-f <INT=256>**
+  Flanking region length used for chimeric-read detection.
+
+**\-\-rl-cut <INT=1000>**
+  Filter out ONT reads shorter than ``INT`` bases.
+
+**\-\-sc-cut <INT=10>**
+  Filter out ONT reads whose mean base quality is below ``INT``.

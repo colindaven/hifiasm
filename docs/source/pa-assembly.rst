@@ -45,3 +45,13 @@ To get primary/alternate assemblies, the option ``--primary`` should be set::
 The primary contigs and the alternate contigs are written to ``NA12878.asm.p_ctg.gfa`` and ``NA12878.asm.a_ctg.gfa``, respectively. For inbred or homozygous genomes, the primary/alternate assemblies can be also produced by ``-l0``. Similarly, turning ``-s`` or ``--hom-cov`` should 
 be helpful if the primary assembly is too large. See :ref:`p-large` for more details.
 
+ONT simplex assembly
+--------------------
+
+ONT R10 simplex reads can be assembled with the beta ``--ont`` preset::
+
+ hifiasm -o ONT.asm --ont -t32 ONT.read.fastq.gz
+
+ONT input must be FASTQ. This mode includes preset chimeric-read detection and
+length/quality filters. See :ref:`ul-telo-ont` for related read-set options.
+
